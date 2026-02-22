@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLayROck | Official Minecraft Server</title>
+    <style>
+        :root {
+            --primary: #ff9800;
+            --secondary: #00e5ff;
+            --bg: #0a0a0a;
+            --card: #161616;
+            --text: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; overflow-x: hidden; }
+
+        /* HERO SECTIE */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle, rgba(255,152,0,0.1) 0%, rgba(0,0,0,1) 80%);
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.3) contrast(1.2);
+        }
+
+        h1 { 
+            font-size: clamp(3rem, 10vw, 6rem); 
+            color: var(--primary); 
+            margin: 0; 
+            text-transform: uppercase; 
+            letter-spacing: 15px; 
+            filter: drop-shadow(0 0 20px var(--primary));
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px var(--primary)); }
+            to { filter: drop-shadow(0 0 30px var(--primary)); }
+        }
+
+        .btn-group { margin-top: 40px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+
+        .btn {
+            padding: 18px 45px;
+            font-weight: 900;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            transition: 0.4s;
+            letter-spacing: 2px;
+        }
+
+        .btn-orange { background: var(--primary); color: black; box-shadow: 0 0 20px rgba(255, 152, 0, 0.4); }
+        .btn-blue { border: 2px solid var(--secondary); color: var(--secondary); box-shadow: 0 0 20px rgba(0, 229, 255, 0.2); }
+        .btn:hover { transform: translateY(-5px) scale(1.05); background: #fff; color: #000; box-shadow: 0 0 40px rgba(255,255,255,0.6); }
+
+        /* TABS SECTIE */
+        .main-container { width: 100%; max-width: 1000px; margin: -80px auto 100px auto; position: relative; z-index: 100; padding: 0 20px; box-sizing: border-box; }
+
+        .tabs { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+
+        .tab-button {
+            background: var(--card);
+            border: 1px solid #333;
+            color: #888;
+            padding: 20px 30px;
+            cursor: pointer;
+            border-radius: 15px 15px 0 0;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-button.active { background: var(--card); border-top: 4px solid var(--primary); color: var(--primary); }
+
+        .tab-content {
+            background: var(--card);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            display: none;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+            border-top-left-radius: 0;
+        }
+
+        .tab-content.active { display: block; animation: slideIn 0.5s ease; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* IP KOPIEER BOX */
+        .ip-section {
+            background: linear-gradient(90deg, #111, #222);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .ip-section:hover { background: #333; transform: scale(1.02); }
+
+        .ip-text { font-family: monospace; font-size: 2rem; color: var(--primary); display: block; margin: 10px 0; }
+
+        /* GAMEMODES GRID */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .grid-item { background: #222; padding: 20px; border-radius: 10px; border-bottom: 3px solid var(--secondary); text-align: center; }
+
+        .staff-card { background: #1a1a1a; padding: 20px; margin: 10px 0; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--primary); }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        
+        <p style="color: var(--secondary); letter-spacing: 8px; margin-bottom: 0;">OFFICIAL WEBSITE</p>
+        <h1>PLAYROCK</h1>
+        
+        <div class="btn-group">
+            <a href="#adventure" class="btn btn-orange">Start Avontuur</a>
+            <a href="https://discord.com/channels/1439196376171941900/1439196377585549404" target="_blank" class="btn btn-blue">Discord Community</a>
+        </div>
+    </section>
+
+    <div class="main-container" id="adventure">
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'home')">🏠 Home</button>
+            <button class="tab-button" onclick="openTab(event, 'modes')">🎮 Gamemodes</button>
+            <button class="tab-button" onclick="openTab(event, 'media')">🎬 Media</button>
+            <button class="tab-button" onclick="openTab(event, 'staff')">🛡️ Staff</button>
+            <button class="tab-button" onclick="openTab(event, 'apply')">✉️ Apply</button>
+        </div>
+
+        <div id="home" class="tab-content active">
+            <h2>Klaar om te spelen?</h2>
+            <p>Klik op de box hieronder om ons IP-adres te kopiëren en join PLayROck vandaag nog!</p>
+            
+            <div class="ip-section" onclick="copyIP()">
+                <span style="font-size: 0.9rem; color: #888;">SERVER IP ADRES:</span>
+                <span class="ip-text" id="serverIP">bemmett995554.aternos.me</span>
+                <span style="color: var(--primary); font-weight: bold;">(KLIK OM TE KOPIËREN)</span>
+            </div>
+
+            <p><strong>Status:</strong> <span style="color: var(--secondary);">● Online</span></p>
+        </div>
+
+        <div id="modes" class="tab-content">
+            <h2>Onze Werelden</h2>
+            <div class="grid">
+                <div class="grid-item">
+                    <h3>Survival</h3>
+                    <p>Bouw je eigen basis en overleef in de wildernis.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Creative</h3>
+                    <p>Laat je fantasie de vrije loop met oneindig blokken.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Minigames</h3>
+                    <p>Strijd tegen je vrienden in vette games.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="media" class="tab-content">
+            <h2>Server Trailer</h2>
+            <div style="width: 100%; border-radius: 10px; overflow: hidden; border: 2px solid var(--primary);">
+                <video controls width="100%">
+                    <source src="video.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <div id="staff" class="tab-content">
+            <h2>Management Team</h2>
+            <div class="staff-card"><strong>BrayfromBe</strong> <span style="color: #ff5555; border: 1px solid #ff5555; padding: 2px 10px; border-radius: 5px;">OWNER</span></div>
+            <div class="staff-card"><strong>DarthOoty</strong> <span style="color: #aa00aa; border: 1px solid #aa00aa; padding: 2px 10px; border-radius: 5px;">ADMIN</span></div>
+            <div class="staff-card"><strong>PWRbemmett99</strong> <span style="color: #55ff55; border: 1px solid #55ff55; padding: 2px 10px; border-radius: 5px;">MODERATOR</span></div>
+        </div>
+
+        <div id="apply" class="tab-content">
+            <h2>Staff Sollicitatie</h2>
+            <p>Wil je helpen als Moderator of Admin? Klik op de knop om je gegevens te mailen naar de Owner.</p>
+            <a href="mailto:JOUW@EMAIL.nl?subject=Staff Aanvraag PLayROck&body=Minecraft Naam:%0D%0ALeeftijd:%0D%0AWaarom wil je Staff worden?" class="btn btn-orange" style="display: block; text-align: center;">Solliciteer Nu</a>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabContent, tabButtons;
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) { tabContent[i].style.display = "none"; }
+            tabButtons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabButtons.length; i++) { tabButtons[i].className = tabButtons[i].className.replace(" active", ""); }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        function copyIP() {
+            const ipText = document.getElementById("serverIP").innerText;
+            navigator.clipboard.writeText(ipText).then(() => {
+                alert("IP Gekopieerd naar klembord! Je kunt het nu plakken in Minecraft.");
+            });
+        }
+    </script>
+</body>
+</html>
